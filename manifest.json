@@ -1,0 +1,18 @@
+{
+  "name": "EcoVision AI",
+  "short_name": "EcoVision",
+  "description": "AI-powered waste identification, disposal verification and environmental action platform by THE YEAGERISTICS.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06110d",
+  "theme_color": "#06110d",
+  "lang": "en",
+  "categories": [
+    "education",
+    "utilities",
+    "lifestyle"
+  ],
+  "icons": []
+}

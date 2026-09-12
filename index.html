@@ -1,0 +1,2903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <meta
+    name="theme-color"
+    content="#06110d"
+  >
+
+  <meta
+    name="description"
+    content="EcoVision AI - Scan, verify and reward responsible waste disposal."
+  >
+
+  <title>EcoVision AI</title>
+
+  <link
+    rel="manifest"
+    href="manifest.json"
+  >
+
+  <!-- Leaflet Map CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIINfQ3yn5B3aZwA0n5p+J3PHqJfE+zGsI0="
+    crossorigin=""
+  >
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+</head>
+
+<body>
+
+<div class="app-shell">
+
+  <!-- ====================================================== -->
+  <!-- HEADER -->
+  <!-- ====================================================== -->
+
+  <header class="topbar">
+
+    <div class="brand-block">
+
+      <div class="brand-logo">
+        ♻
+      </div>
+
+      <div>
+
+        <p class="eyebrow">
+          SMART WASTE MANAGEMENT
+        </p>
+
+        <h1>
+          EcoVision AI
+        </h1>
+
+        <p class="subhead">
+          Scan. Clean. Earn. Repeat.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="header-actions">
+
+      <button
+        class="icon-btn"
+        title="How EcoVision Works"
+        aria-label="How EcoVision Works"
+        onclick="showScreen('judgeScreen')"
+      >
+        ⓘ
+      </button>
+
+
+      <div class="points-pill">
+
+        <span class="points-leaf">
+          🌱
+        </span>
+
+        <span id="points">
+          0
+        </span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ====================================================== -->
+  <!-- HOME -->
+  <!-- ====================================================== -->
+
+  <main
+    id="homeScreen"
+    class="screen active-screen"
+  >
+
+    <section class="hero premium-card">
+
+      <div class="hero-glow"></div>
+
+      <div class="hero-grid">
+
+        <div class="hero-content">
+
+          <span class="mini-badge">
+            AI POWERED CLIMATE ACTION
+          </span>
+
+          <h2>
+            Turn waste into
+            <span>positive impact.</span>
+          </h2>
+
+          <p>
+            Identify waste with AI, learn the correct disposal method,
+            verify your action and earn EcoPoints for responsible behaviour.
+          </p>
+
+
+          <div class="hero-actions">
+
+            <button
+              class="primary-btn"
+              onclick="openScanner()"
+            >
+              📷 Scan Waste
+            </button>
+
+
+            <button
+              class="ghost-btn"
+              onclick="showScreen('judgeScreen')"
+            >
+              How It Works
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="hero-visual">
+
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+
+          <div class="hero-ai-core">
+            ♻
+          </div>
+
+          <span class="hero-chip hero-chip-one">
+            AI Vision
+          </span>
+
+          <span class="hero-chip hero-chip-two">
+            Verified Impact
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- LIVE IMPACT -->
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            LIVE IMPACT
+          </p>
+
+          <h3>
+            Your EcoVision activity
+          </h3>
+        </div>
+
+        <span class="live-indicator">
+          ● LOCAL DATA
+        </span>
+
+      </div>
+
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            📸
+          </div>
+
+          <div>
+            <strong id="scanCount">
+              0
+            </strong>
+
+            <span>
+              Total Scans
+            </span>
+          </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            ✓
+          </div>
+
+          <div>
+            <strong id="verifiedCount">
+              0
+            </strong>
+
+            <span>
+              Verified Actions
+            </span>
+          </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            🔥
+          </div>
+
+          <div>
+            <strong id="streakCount">
+              0
+            </strong>
+
+            <span>
+              Day Streak
+            </span>
+          </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+          <div class="stat-icon">
+            ♻
+          </div>
+
+          <div>
+            <strong id="wasteSaved">
+              0.00 kg
+            </strong>
+
+            <span>
+              Estimated Diverted
+            </span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- WEEKLY GOAL -->
+
+    <section class="impact-card premium-card">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            VERIFIED IMPACT
+          </p>
+
+          <h3>
+            Weekly EcoGoal
+          </h3>
+        </div>
+
+        <div class="earth-orb">
+          🌍
+        </div>
+
+      </div>
+
+
+      <div class="impact-number-row">
+
+        <div>
+          <strong id="weeklyProgressText">
+            0%
+          </strong>
+
+          <span>
+            Goal completed
+          </span>
+        </div>
+
+
+        <div class="impact-target">
+          Target: 100 EcoPoints
+        </div>
+
+      </div>
+
+
+      <div class="progress">
+
+        <div
+          id="weeklyProgressBar"
+          class="progress-fill"
+        ></div>
+
+      </div>
+
+
+      <p class="muted">
+        Only AI-verified disposal actions increase your EcoPoints
+        and estimated environmental impact.
+      </p>
+
+    </section>
+
+
+    <!-- TOOLS -->
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            ECOVISION TOOLS
+          </p>
+
+          <h3>
+            Take action
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div class="action-grid">
+
+        <button
+          class="action-card"
+          onclick="openScanner()"
+        >
+          <span class="action-icon">
+            📷
+          </span>
+
+          <strong>
+            Scan Waste
+          </strong>
+
+          <small>
+            AI waste identification
+          </small>
+        </button>
+
+
+        <button
+          class="action-card"
+          onclick="showScreen('analyticsScreen')"
+        >
+          <span class="action-icon">
+            📊
+          </span>
+
+          <strong>
+            Analytics
+          </strong>
+
+          <small>
+            See actual scan trends
+          </small>
+        </button>
+
+
+        <button
+          class="action-card"
+          onclick="showScreen('mapScreen')"
+        >
+          <span class="action-icon">
+            📍
+          </span>
+
+          <strong>
+            Waste Hotspots
+          </strong>
+
+          <small>
+            Report litter locations
+          </small>
+        </button>
+
+
+        <button
+          class="action-card"
+          onclick="showScreen('recyclerScreen')"
+        >
+          <span class="action-icon">
+            🔄
+          </span>
+
+          <strong>
+            Recycle Marketplace
+          </strong>
+
+          <small>
+            List recyclable material
+          </small>
+        </button>
+
+
+        <button
+          class="action-card"
+          onclick="showScreen('historyScreen')"
+        >
+          <span class="action-icon">
+            ◷
+          </span>
+
+          <strong>
+            Scan History
+          </strong>
+
+          <small>
+            Pending & verified actions
+          </small>
+        </button>
+
+
+        <button
+          class="action-card"
+          onclick="showScreen('rewardsScreen')"
+        >
+          <span class="action-icon">
+            🏆
+          </span>
+
+          <strong>
+            Rewards
+          </strong>
+
+          <small>
+            Levels & achievements
+          </small>
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- RECENT ACTIVITY -->
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            RECENT ACTIVITY
+          </p>
+
+          <h3>
+            Latest eco-actions
+          </h3>
+        </div>
+
+
+        <button
+          class="text-btn"
+          onclick="showScreen('historyScreen')"
+        >
+          View all
+        </button>
+
+      </div>
+
+
+      <div
+        id="recentActivity"
+        class="activity-list"
+      >
+
+        <div class="empty-state">
+
+          <div class="empty-icon">
+            🌱
+          </div>
+
+          <h4>
+            No activity yet
+          </h4>
+
+          <p>
+            Scan your first waste item to begin your EcoVision journey.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- MINI ARCHITECTURE -->
+
+    <section class="section-block">
+
+      <div class="mini-architecture premium-card">
+
+        <div>
+
+          <p class="eyebrow">
+            BUILT FOR VERIFIED ACTION
+          </p>
+
+          <h3>
+            More than an image classifier.
+          </h3>
+
+          <p class="muted">
+            EcoVision connects AI identification with real disposal
+            verification and measurable impact.
+          </p>
+
+        </div>
+
+
+        <div class="architecture-mini-flow">
+
+          <span>
+            Scan
+          </span>
+
+          <b>→</b>
+
+          <span>
+            Identify
+          </span>
+
+          <b>→</b>
+
+          <span>
+            Verify
+          </span>
+
+          <b>→</b>
+
+          <span>
+            Reward
+          </span>
+
+        </div>
+
+
+        <button
+          class="secondary-action-btn"
+          onclick="showScreen('judgeScreen')"
+        >
+          Explore System Architecture
+        </button>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- ====================================================== -->
+  <!-- REWARDS -->
+  <!-- ====================================================== -->
+
+  <section
+    id="rewardsScreen"
+    class="screen"
+  >
+
+    <div class="page-head">
+
+      <div>
+        <p class="eyebrow">
+          ECOVISION REWARDS
+        </p>
+
+        <h2>
+          Achievements
+        </h2>
+
+        <p class="page-description">
+          Rewards are based on verified environmental actions.
+        </p>
+      </div>
+
+
+      <div class="points-big">
+        🌱
+
+        <span id="rewardPoints">
+          0
+        </span>
+      </div>
+
+    </div>
+
+
+    <div class="premium-card reward-summary">
+
+      <div class="reward-level-top">
+
+        <div>
+          <p class="eyebrow">
+            CURRENT LEVEL
+          </p>
+
+          <h3 id="userLevel">
+            Eco Starter
+          </h3>
+        </div>
+
+
+        <div
+          id="levelIcon"
+          class="level-icon"
+        >
+          🌱
+        </div>
+
+      </div>
+
+
+      <div class="progress">
+        <div
+          id="levelProgressBar"
+          class="progress-fill"
+        ></div>
+      </div>
+
+
+      <div class="level-progress-copy">
+
+        <span id="levelProgressText">
+          Start verifying eco-actions
+        </span>
+
+        <strong id="nextLevelText">
+          Next: Green Explorer
+        </strong>
+
+      </div>
+
+    </div>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            LEVEL PATH
+          </p>
+
+          <h3>
+            EcoVision journey
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div class="level-path">
+
+        <div class="level-path-item">
+          <span>🌱</span>
+
+          <div>
+            <strong>
+              Eco Starter
+            </strong>
+
+            <small>
+              0–99 points
+            </small>
+          </div>
+        </div>
+
+
+        <div class="level-path-line"></div>
+
+
+        <div class="level-path-item">
+          <span>🌿</span>
+
+          <div>
+            <strong>
+              Green Explorer
+            </strong>
+
+            <small>
+              100–249 points
+            </small>
+          </div>
+        </div>
+
+
+        <div class="level-path-line"></div>
+
+
+        <div class="level-path-item">
+          <span>🛡️</span>
+
+          <div>
+            <strong>
+              Eco Guardian
+            </strong>
+
+            <small>
+              250–499 points
+            </small>
+          </div>
+        </div>
+
+
+        <div class="level-path-line"></div>
+
+
+        <div class="level-path-item">
+          <span>🏆</span>
+
+          <div>
+            <strong>
+              Eco Champion
+            </strong>
+
+            <small>
+              500+ points
+            </small>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            BADGES
+          </p>
+
+          <h3>
+            Your achievements
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div class="reward-grid">
+
+        <div
+          id="badgeStarter"
+          class="reward-card locked"
+        >
+
+          <div class="reward-icon">
+            🌱
+          </div>
+
+          <h3>
+            First Verified Action
+          </h3>
+
+          <p>
+            Complete your first AI-verified disposal.
+          </p>
+
+          <button
+            class="secondary-btn"
+            disabled
+          >
+            Locked
+          </button>
+
+        </div>
+
+
+        <div
+          id="badgeRecycler"
+          class="reward-card locked"
+        >
+
+          <div class="reward-icon">
+            ♻
+          </div>
+
+          <h3>
+            Recycler
+          </h3>
+
+          <p>
+            Complete five verified disposal actions.
+          </p>
+
+          <button
+            class="secondary-btn"
+            disabled
+          >
+            Locked
+          </button>
+
+        </div>
+
+
+        <div
+          id="badgePlastic"
+          class="reward-card locked"
+        >
+
+          <div class="reward-icon">
+            🧴
+          </div>
+
+          <h3>
+            Plastic Warrior
+          </h3>
+
+          <p>
+            Verify five plastic waste actions.
+          </p>
+
+          <button
+            class="secondary-btn"
+            disabled
+          >
+            Locked
+          </button>
+
+        </div>
+
+
+        <div
+          id="badgeEWaste"
+          class="reward-card locked"
+        >
+
+          <div class="reward-icon">
+            🔌
+          </div>
+
+          <h3>
+            E-Waste Responsible
+          </h3>
+
+          <p>
+            Complete your first verified e-waste action.
+          </p>
+
+          <button
+            class="secondary-btn"
+            disabled
+          >
+            Locked
+          </button>
+
+        </div>
+
+
+        <div
+          id="badgeStreak"
+          class="reward-card locked"
+        >
+
+          <div class="reward-icon">
+            🔥
+          </div>
+
+          <h3>
+            7 Day Streak
+          </h3>
+
+          <p>
+            Take verified eco-action for seven consecutive days.
+          </p>
+
+          <button
+            class="secondary-btn"
+            disabled
+          >
+            Locked
+          </button>
+
+        </div>
+
+
+        <div
+          id="badgeChampion"
+          class="reward-card locked"
+        >
+
+          <div class="reward-icon">
+            🏆
+          </div>
+
+          <h3>
+            Eco Champion
+          </h3>
+
+          <p>
+            Reach 500 verified EcoPoints.
+          </p>
+
+          <button
+            class="secondary-btn"
+            disabled
+          >
+            Locked
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <div class="coming-soon-card">
+
+      <span>
+        ◇
+      </span>
+
+      <div>
+        <strong>
+          Real-world reward partnerships
+        </strong>
+
+        <p>
+          Brand coupons and partner redemption are planned for a future
+          production version.
+        </p>
+      </div>
+
+      <b>
+        COMING SOON
+      </b>
+
+    </div>
+
+  </section>
+
+
+  <!-- ====================================================== -->
+  <!-- HISTORY -->
+  <!-- ====================================================== -->
+
+  <section
+    id="historyScreen"
+    class="screen"
+  >
+
+    <div class="page-head">
+
+      <div>
+        <p class="eyebrow">
+          AI ACTION LOG
+        </p>
+
+        <h2>
+          Scan History
+        </h2>
+
+        <p class="page-description">
+          Review pending and verified waste actions.
+        </p>
+      </div>
+
+
+      <div
+        id="historyCount"
+        class="points-big"
+      >
+        0 scans
+      </div>
+
+    </div>
+
+
+    <div class="history-filter-row">
+
+      <button
+        class="history-filter active"
+        onclick="setHistoryFilter('all', this)"
+      >
+        All
+      </button>
+
+      <button
+        class="history-filter"
+        onclick="setHistoryFilter('verified', this)"
+      >
+        Verified
+      </button>
+
+      <button
+        class="history-filter"
+        onclick="setHistoryFilter('pending', this)"
+      >
+        Pending
+      </button>
+
+      <button
+        class="history-filter"
+        onclick="setHistoryFilter('not-waste', this)"
+      >
+        Other
+      </button>
+
+    </div>
+
+
+    <div
+      id="historyList"
+      class="history-list"
+    >
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+          ◌
+        </div>
+
+        <h4>
+          No scans yet
+        </h4>
+
+        <p>
+          Your AI waste scans will appear here.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ====================================================== -->
+  <!-- ANALYTICS -->
+  <!-- ====================================================== -->
+
+  <section
+    id="analyticsScreen"
+    class="screen"
+  >
+
+    <div class="page-head">
+
+      <div>
+        <p class="eyebrow">
+          DATA INSIGHTS
+        </p>
+
+        <h2>
+          Impact Analytics
+        </h2>
+
+        <p class="page-description">
+          Calculated from your actual EcoVision scan history.
+        </p>
+      </div>
+
+
+      <div class="analytics-pulse">
+        📊
+      </div>
+
+    </div>
+
+
+    <div class="analytics-summary-grid">
+
+      <div class="analytics-summary-card">
+
+        <span>
+          MOST SCANNED
+        </span>
+
+        <strong id="analyticsTopCategory">
+          No data
+        </strong>
+
+        <small id="analyticsTopCategoryCount">
+          0 scans
+        </small>
+
+      </div>
+
+
+      <div class="analytics-summary-card">
+
+        <span>
+          TOP BRAND
+        </span>
+
+        <strong id="analyticsTopBrand">
+          No data
+        </strong>
+
+        <small id="analyticsTopBrandCount">
+          0 detections
+        </small>
+
+      </div>
+
+
+      <div class="analytics-summary-card">
+
+        <span>
+          VERIFICATION RATE
+        </span>
+
+        <strong id="analyticsVerificationRate">
+          0%
+        </strong>
+
+        <small>
+          verified eligible scans
+        </small>
+
+      </div>
+
+
+      <div class="analytics-summary-card">
+
+        <span>
+          EST. DIVERTED
+        </span>
+
+        <strong id="analyticsWasteDiverted">
+          0.00 kg
+        </strong>
+
+        <small>
+          verified actions only
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            WASTE COMPOSITION
+          </p>
+
+          <h3>
+            Category distribution
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div class="analytics-card premium-card">
+
+        <div
+          id="categoryAnalyticsList"
+          class="category-analytics-list"
+        >
+
+          <div class="empty-analytics">
+
+            <span>
+              ◌
+            </span>
+
+            <p>
+              Scan waste items to build category analytics.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            ACTION STATUS
+          </p>
+
+          <h3>
+            Verified vs pending
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div class="analytics-card premium-card">
+
+        <div class="status-analysis-row">
+
+          <div>
+
+            <span class="status-analysis-dot verified-dot"></span>
+
+            <div>
+              <strong id="analyticsVerifiedCount">
+                0
+              </strong>
+
+              <small>
+                Verified
+              </small>
+            </div>
+
+          </div>
+
+
+          <div>
+
+            <span class="status-analysis-dot pending-dot"></span>
+
+            <div>
+              <strong id="analyticsPendingCount">
+                0
+              </strong>
+
+              <small>
+                Pending
+              </small>
+            </div>
+
+          </div>
+
+
+          <div>
+
+            <span class="status-analysis-dot other-dot"></span>
+
+            <div>
+              <strong id="analyticsOtherCount">
+                0
+              </strong>
+
+              <small>
+                Not waste / duplicate
+              </small>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="analytics-stack-bar">
+
+          <div
+            id="verifiedStack"
+            class="verified-stack"
+          ></div>
+
+          <div
+            id="pendingStack"
+            class="pending-stack"
+          ></div>
+
+          <div
+            id="otherStack"
+            class="other-stack"
+          ></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            BRAND OBSERVATION
+          </p>
+
+          <h3>
+            Detected brands
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div
+        id="brandAnalyticsList"
+        class="brand-analytics-grid"
+      >
+
+        <div class="empty-state">
+
+          <div class="empty-icon">
+            ◇
+          </div>
+
+          <h4>
+            No visible brands yet
+          </h4>
+
+          <p>
+            EcoVision only records brands when the AI can clearly see them.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <div class="analytics-disclaimer">
+
+      <strong>
+        About these insights
+      </strong>
+
+      <p>
+        Analytics are generated from this device's local EcoVision history.
+        They do not represent city-wide or scientific waste statistics.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ====================================================== -->
+  <!-- REAL HOTSPOT MAP -->
+  <!-- ====================================================== -->
+
+  <section
+    id="mapScreen"
+    class="screen"
+  >
+
+    <div class="page-head">
+
+      <div>
+        <p class="eyebrow">
+          COMMUNITY CLEANUP
+        </p>
+
+        <h2>
+          Waste Hotspots
+        </h2>
+
+        <p class="page-description">
+          Report locations where litter repeatedly accumulates and
+          visualize them on a real interactive map.
+        </p>
+      </div>
+
+
+      <div class="analytics-pulse">
+        📍
+      </div>
+
+    </div>
+
+
+    <div class="map-card premium-card">
+
+      <div
+        id="realMap"
+        class="real-map leaflet-real-map"
+      ></div>
+
+
+      <div class="map-controls">
+
+        <button
+          class="primary-btn"
+          onclick="useCurrentLocationForHotspot()"
+        >
+          ◎ Use My Location
+        </button>
+
+
+        <button
+          class="ghost-btn"
+          onclick="openHotspotForm()"
+        >
+          + Manual Report
+        </button>
+
+      </div>
+
+
+      <p class="map-help">
+        Tip: You can also click directly on the map to select hotspot coordinates.
+      </p>
+
+    </div>
+
+
+    <section
+      id="hotspotFormCard"
+      class="section-block hidden"
+    >
+
+      <div class="form-card premium-card">
+
+        <div class="form-card-head">
+
+          <div>
+            <p class="eyebrow">
+              REPORT HOTSPOT
+            </p>
+
+            <h3>
+              Add waste location
+            </h3>
+          </div>
+
+
+          <button
+            class="mini-close-btn"
+            onclick="closeHotspotForm()"
+          >
+            ✕
+          </button>
+
+        </div>
+
+
+        <label class="field-label">
+
+          Location name
+
+          <input
+            id="hotspotTitleInput"
+            class="app-input"
+            type="text"
+            maxlength="120"
+            placeholder="e.g. Market Road Corner"
+          >
+
+        </label>
+
+
+        <label class="field-label">
+
+          Description
+
+          <textarea
+            id="hotspotDescriptionInput"
+            class="app-textarea"
+            maxlength="500"
+            placeholder="What kind of waste is repeatedly found here?"
+          ></textarea>
+
+        </label>
+
+
+        <label class="field-label">
+
+          Severity
+
+          <select
+            id="hotspotSeverityInput"
+            class="app-select"
+          >
+
+            <option value="Low">
+              Low
+            </option>
+
+            <option
+              value="Medium"
+              selected
+            >
+              Medium
+            </option>
+
+            <option value="High">
+              High
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <label class="field-label">
+
+          Location description
+
+          <input
+            id="hotspotLocationInput"
+            class="app-input"
+            type="text"
+            maxlength="180"
+            placeholder="Area / landmark / road"
+          >
+
+        </label>
+
+
+        <div
+          id="hotspotCoordinates"
+          class="coordinate-box hidden"
+        ></div>
+
+
+        <button
+          class="primary-btn"
+          onclick="saveHotspotReport()"
+        >
+          Save Hotspot Report
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            COMMUNITY REPORTS
+          </p>
+
+          <h3>
+            Reported hotspots
+          </h3>
+        </div>
+
+
+        <span
+          id="hotspotCountBadge"
+          class="count-badge"
+        >
+          0
+        </span>
+
+      </div>
+
+
+      <div
+        id="hotspotList"
+        class="activity-list"
+      >
+
+        <div class="empty-state">
+
+          <div class="empty-icon">
+            📍
+          </div>
+
+          <h4>
+            No hotspots reported yet
+          </h4>
+
+          <p>
+            Your reported locations will appear here.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </section>
+
+
+  <!-- ====================================================== -->
+  <!-- RECYCLE MARKETPLACE -->
+  <!-- ====================================================== -->
+
+  <section
+    id="recyclerScreen"
+    class="screen"
+  >
+
+    <div class="page-head">
+
+      <div>
+        <p class="eyebrow">
+          CIRCULAR ECONOMY
+        </p>
+
+        <h2>
+          Recycle Marketplace
+        </h2>
+
+        <p class="page-description">
+          Keep recyclable material in circulation instead of sending it
+          into mixed waste.
+        </p>
+      </div>
+
+
+      <div class="analytics-pulse">
+        🔄
+      </div>
+
+    </div>
+
+
+    <div class="recycler-intro premium-card">
+
+      <div class="recycler-intro-icon">
+        ♻
+      </div>
+
+      <div>
+        <p class="eyebrow">
+          LOCAL MVP MARKETPLACE
+        </p>
+
+        <h3>
+          List recyclable material
+        </h3>
+
+        <p>
+          Create a local listing for recyclable items you want to keep
+          available for collection or reuse.
+        </p>
+      </div>
+
+
+      <button
+        class="primary-btn"
+        onclick="toggleRecyclerForm(true)"
+      >
+        + Create Listing
+      </button>
+
+    </div>
+
+
+    <section
+      id="recyclerFormCard"
+      class="section-block hidden"
+    >
+
+      <div class="form-card premium-card">
+
+        <div class="form-card-head">
+
+          <div>
+            <p class="eyebrow">
+              NEW LISTING
+            </p>
+
+            <h3>
+              Add recyclable item
+            </h3>
+          </div>
+
+
+          <button
+            class="mini-close-btn"
+            onclick="toggleRecyclerForm(false)"
+          >
+            ✕
+          </button>
+
+        </div>
+
+
+        <label class="field-label">
+
+          Item name
+
+          <input
+            id="recyclerItemInput"
+            class="app-input"
+            type="text"
+            maxlength="120"
+            placeholder="e.g. PET Plastic Bottles"
+          >
+
+        </label>
+
+
+        <label class="field-label">
+
+          Category
+
+          <select
+            id="recyclerCategoryInput"
+            class="app-select"
+          >
+
+            <option value="Plastic">
+              Plastic
+            </option>
+
+            <option value="Paper">
+              Paper
+            </option>
+
+            <option value="Metal">
+              Metal
+            </option>
+
+            <option value="Glass">
+              Glass
+            </option>
+
+            <option value="E-Waste">
+              E-Waste
+            </option>
+
+            <option value="Textile">
+              Textile
+            </option>
+
+            <option value="Mixed">
+              Mixed
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <label class="field-label">
+
+          Approximate quantity
+
+          <input
+            id="recyclerQuantityInput"
+            class="app-input"
+            type="text"
+            maxlength="80"
+            placeholder="e.g. 12 bottles / approx. 2 kg"
+          >
+
+        </label>
+
+
+        <label class="field-label">
+
+          Description
+
+          <textarea
+            id="recyclerDescriptionInput"
+            class="app-textarea"
+            maxlength="500"
+            placeholder="Condition, collection details or useful information"
+          ></textarea>
+
+        </label>
+
+
+        <button
+          class="primary-btn"
+          onclick="createRecyclerListing()"
+        >
+          Publish Local Listing
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            AVAILABLE MATERIAL
+          </p>
+
+          <h3>
+            Local listings
+          </h3>
+        </div>
+
+
+        <span
+          id="recyclerListingCount"
+          class="count-badge"
+        >
+          0
+        </span>
+
+      </div>
+
+
+      <div
+        id="recyclerListingList"
+        class="recycler-list"
+      >
+
+        <div class="empty-state">
+
+          <div class="empty-icon">
+            🔄
+          </div>
+
+          <h4>
+            No recyclable listings
+          </h4>
+
+          <p>
+            Create the first local marketplace listing.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <div class="coming-soon-card">
+
+      <span>
+        ◇
+      </span>
+
+      <div>
+        <strong>
+          Verified recycler partnerships
+        </strong>
+
+        <p>
+          Connecting listings with verified recycling organisations
+          is planned for future deployment.
+        </p>
+      </div>
+
+      <b>
+        COMING SOON
+      </b>
+
+    </div>
+
+  </section>
+
+
+  <!-- ====================================================== -->
+  <!-- PROFILE -->
+  <!-- ====================================================== -->
+
+  <section
+    id="profileScreen"
+    class="screen"
+  >
+
+    <div class="profile-card premium-card">
+
+      <div class="profile-top-row">
+
+        <div class="profile-avatar">
+          👤
+        </div>
+
+
+        <button
+          class="edit-profile-btn"
+          onclick="editProfileName()"
+        >
+          ✎ Edit
+        </button>
+
+      </div>
+
+
+      <h2 id="profileName">
+        EcoVision User
+      </h2>
+
+
+      <p class="muted">
+        Community Eco Contributor
+      </p>
+
+
+      <div
+        id="profileLevelBadge"
+        class="profile-level-badge"
+      >
+        Eco Starter
+      </div>
+
+
+      <div class="profile-points">
+        🌱
+
+        <span id="profilePoints">
+          0
+        </span>
+
+        EcoPoints
+      </div>
+
+
+      <button
+        class="profile-history-btn"
+        onclick="showScreen('historyScreen')"
+      >
+        View Scan History
+      </button>
+
+    </div>
+
+
+    <div class="profile-stats">
+
+      <div class="profile-stat">
+        <strong id="profileScans">
+          0
+        </strong>
+
+        <span>
+          Total Scans
+        </span>
+      </div>
+
+
+      <div class="profile-stat">
+        <strong id="profileVerified">
+          0
+        </strong>
+
+        <span>
+          Verified
+        </span>
+      </div>
+
+
+      <div class="profile-stat">
+        <strong id="profileStreak">
+          0
+        </strong>
+
+        <span>
+          Day Streak
+        </span>
+      </div>
+
+    </div>
+
+
+    <section class="section-block">
+
+      <div class="profile-impact-card premium-card">
+
+        <div>
+          <p class="eyebrow">
+            ESTIMATED ENVIRONMENTAL IMPACT
+          </p>
+
+          <h3>
+            Waste diverted
+          </h3>
+        </div>
+
+
+        <strong id="profileWasteSaved">
+          0.00 kg
+        </strong>
+
+
+        <p>
+          This estimate is based on verified waste categories and
+          approximate category weights.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            ACHIEVEMENTS
+          </p>
+
+          <h3>
+            Your badges
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div class="achievement-grid">
+
+        <div
+          id="achievementStarter"
+          class="achievement locked"
+        >
+          <span>🌱</span>
+
+          <small>
+            Starter
+          </small>
+        </div>
+
+
+        <div
+          id="achievementRecycler"
+          class="achievement locked"
+        >
+          <span>♻</span>
+
+          <small>
+            Recycler
+          </small>
+        </div>
+
+
+        <div
+          id="achievementPlastic"
+          class="achievement locked"
+        >
+          <span>🧴</span>
+
+          <small>
+            Plastic
+          </small>
+        </div>
+
+
+        <div
+          id="achievementEWaste"
+          class="achievement locked"
+        >
+          <span>🔌</span>
+
+          <small>
+            E-Waste
+          </small>
+        </div>
+
+
+        <div
+          id="achievementStreak"
+          class="achievement locked"
+        >
+          <span>🔥</span>
+
+          <small>
+            Streak
+          </small>
+        </div>
+
+
+        <div
+          id="achievementChampion"
+          class="achievement locked"
+        >
+          <span>🏆</span>
+
+          <small>
+            Champion
+          </small>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            RECENT PROFILE ACTIVITY
+          </p>
+
+          <h3>
+            Latest actions
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div
+        id="profileActivityList"
+        class="activity-list"
+      ></div>
+
+    </section>
+
+  </section>
+
+
+  <!-- ====================================================== -->
+  <!-- HOW IT WORKS / JUDGE MODE -->
+  <!-- ====================================================== -->
+
+  <section
+    id="judgeScreen"
+    class="screen"
+  >
+
+    <div class="page-head">
+
+      <div>
+        <p class="eyebrow">
+          SYSTEM EXPLAINER
+        </p>
+
+        <h2>
+          How EcoVision Works
+        </h2>
+
+        <p class="page-description">
+          EcoVision connects artificial intelligence with verified
+          environmental behaviour.
+        </p>
+      </div>
+
+
+      <div class="analytics-pulse">
+        ⚙
+      </div>
+
+    </div>
+
+
+    <div class="judge-hero premium-card">
+
+      <span class="mini-badge">
+        CORE PRODUCT LOOP
+      </span>
+
+      <h3>
+        Identify → Guide → Verify → Reward → Track
+      </h3>
+
+      <p>
+        The scanner is only the first step. EcoVision attempts to confirm
+        that the user actually performs the recommended disposal action
+        before awarding EcoPoints.
+      </p>
+
+    </div>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            USER JOURNEY
+          </p>
+
+          <h3>
+            Six-step climate action loop
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div class="how-grid">
+
+        <div class="how-card">
+
+          <span>
+            01
+          </span>
+
+          <div class="how-icon">
+            📷
+          </div>
+
+          <h4>
+            Scan
+          </h4>
+
+          <p>
+            User captures a photo of the suspected waste item.
+          </p>
+
+        </div>
+
+
+        <div class="how-card">
+
+          <span>
+            02
+          </span>
+
+          <div class="how-icon">
+            ✦
+          </div>
+
+          <h4>
+            Identify
+          </h4>
+
+          <p>
+            Gemini Vision identifies waste category, material and visible brand.
+          </p>
+
+        </div>
+
+
+        <div class="how-card">
+
+          <span>
+            03
+          </span>
+
+          <div class="how-icon">
+            ♻
+          </div>
+
+          <h4>
+            Guide
+          </h4>
+
+          <p>
+            EcoVision provides practical disposal and safe reuse guidance.
+          </p>
+
+        </div>
+
+
+        <div class="how-card">
+
+          <span>
+            04
+          </span>
+
+          <div class="how-icon">
+            ✓
+          </div>
+
+          <h4>
+            Verify
+          </h4>
+
+          <p>
+            The user submits a new proof image showing responsible disposal.
+          </p>
+
+        </div>
+
+
+        <div class="how-card">
+
+          <span>
+            05
+          </span>
+
+          <div class="how-icon">
+            🌱
+          </div>
+
+          <h4>
+            Reward
+          </h4>
+
+          <p>
+            EcoPoints are credited only after successful verification.
+          </p>
+
+        </div>
+
+
+        <div class="how-card">
+
+          <span>
+            06
+          </span>
+
+          <div class="how-icon">
+            📊
+          </div>
+
+          <h4>
+            Track
+          </h4>
+
+          <p>
+            Verified actions update history, streaks, analytics and impact.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="section-block">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">
+            TECHNICAL ARCHITECTURE
+          </p>
+
+          <h3>
+            System flow
+          </h3>
+        </div>
+
+      </div>
+
+
+      <div class="architecture-card premium-card">
+
+        <div class="architecture-node">
+          <span>📱</span>
+
+          <strong>
+            User Camera
+          </strong>
+
+          <small>
+            image capture
+          </small>
+        </div>
+
+
+        <div class="architecture-arrow">
+          ↓
+        </div>
+
+
+        <div class="architecture-node">
+          <span>⚙</span>
+
+          <strong>
+            Node.js Backend
+          </strong>
+
+          <small>
+            secure API routing
+          </small>
+        </div>
+
+
+        <div class="architecture-arrow">
+          ↓
+        </div>
+
+
+        <div class="architecture-node">
+          <span>✦</span>
+
+          <strong>
+            Gemini Vision
+          </strong>
+
+          <small>
+            multimodal analysis
+          </small>
+        </div>
+
+
+        <div class="architecture-arrow">
+          ↓
+        </div>
+
+
+        <div class="architecture-node">
+          <span>♻</span>
+
+          <strong>
+            Waste Classification
+          </strong>
+
+          <small>
+            category + disposal guidance
+          </small>
+        </div>
+
+
+        <div class="architecture-arrow">
+          ↓
+        </div>
+
+
+        <div class="architecture-node">
+          <span>✓</span>
+
+          <strong>
+            Proof Verification
+          </strong>
+
+          <small>
+            disposal evidence
+          </small>
+        </div>
+
+
+        <div class="architecture-arrow">
+          ↓
+        </div>
+
+
+        <div class="architecture-node">
+          <span>🌱</span>
+
+          <strong>
+            EcoPoints + Impact
+          </strong>
+
+          <small>
+            reward verified behaviour
+          </small>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="judge-info-grid section-block">
+
+      <div class="judge-info-card">
+        <span>🔐</span>
+
+        <h4>
+          API Security
+        </h4>
+
+        <p>
+          Gemini credentials remain on the Node.js server and are not exposed
+          in frontend JavaScript.
+        </p>
+      </div>
+
+
+      <div class="judge-info-card">
+        <span>🛡️</span>
+
+        <h4>
+          Duplicate Protection
+        </h4>
+
+        <p>
+          Exact previously rewarded image fingerprints cannot receive a
+          second EcoPoint reward.
+        </p>
+      </div>
+
+
+      <div class="judge-info-card">
+        <span>⚠</span>
+
+        <h4>
+          AI Transparency
+        </h4>
+
+        <p>
+          AI confidence is shown as an estimate, and disposal rules may vary
+          by local authority.
+        </p>
+      </div>
+
+
+      <div class="judge-info-card">
+        <span>📊</span>
+
+        <h4>
+          Honest Analytics
+        </h4>
+
+        <p>
+          Dashboard statistics are generated from actual local scan history,
+          not fake city-wide data.
+        </p>
+      </div>
+
+    </section>
+
+
+    <div class="judge-disclaimer">
+
+      <strong>
+        Prototype limitation
+      </strong>
+
+      <p>
+        EcoVision AI is an exhibition MVP. AI recognition, approximate waste
+        weight and disposal recommendations should not be treated as certified
+        municipal or scientific measurements.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- ====================================================== -->
+  <!-- AI SCANNER -->
+  <!-- ====================================================== -->
+
+  <section
+    id="scanner"
+    class="scanner hidden"
+  >
+
+    <div class="scanner-topbar">
+
+      <button
+        class="close"
+        onclick="closeScanner()"
+        aria-label="Close scanner"
+      >
+        ✕
+      </button>
+
+
+      <div>
+        <p class="eyebrow">
+          ECOVISION VISION ENGINE
+        </p>
+
+        <h2>
+          AI Waste Scanner
+        </h2>
+      </div>
+
+    </div>
+
+
+    <div class="scanner-intro premium-card">
+
+      <div class="scan-orb">
+        ♻
+      </div>
+
+
+      <h3>
+        Scan smarter.
+      </h3>
+
+
+      <p>
+        Capture the main item clearly. EcoVision will first determine
+        whether it actually appears to be discarded physical waste.
+      </p>
+
+    </div>
+
+
+    <label class="upload premium-upload">
+
+      <div class="upload-icon">
+        📷
+      </div>
+
+
+      <div>
+        <strong>
+          Choose or Take Photo
+        </strong>
+
+        <span>
+          JPG, PNG, WebP, HEIC or camera image
+        </span>
+      </div>
+
+
+      <input
+        type="file"
+        id="imageInput"
+        accept="image/*"
+        capture="environment"
+        hidden
+      >
+
+    </label>
+
+
+    <img
+      id="preview"
+      class="preview hidden"
+      alt="Selected waste preview"
+    >
+
+
+    <button
+      id="analyseBtn"
+      class="analyse primary-btn hidden"
+      onclick="analyseWaste()"
+    >
+      ✨ Analyse with AI
+    </button>
+
+
+    <div
+      id="loading"
+      class="hidden loading premium-card"
+    >
+
+      <div class="spinner"></div>
+
+
+      <strong>
+        EcoVision AI is analysing...
+      </strong>
+
+
+      <p id="loadingMessage">
+        Inspecting the main object...
+      </p>
+
+    </div>
+
+
+    <div
+      id="result"
+      class="result hidden"
+    ></div>
+
+
+    <!-- VERIFICATION -->
+
+    <section
+      id="verificationPanel"
+      class="verification-panel premium-card hidden"
+    >
+
+      <div class="verification-head">
+
+        <div>
+          <p class="eyebrow">
+            PROOF OF ACTION
+          </p>
+
+          <h3>
+            Verify Disposal
+          </h3>
+        </div>
+
+
+        <span class="verification-shield">
+          ✓
+        </span>
+
+      </div>
+
+
+      <p class="verification-copy">
+        Take a new photo showing the waste responsibly disposed of,
+        recycled or placed in the correct collection container.
+        EcoPoints are awarded only after this proof is verified.
+      </p>
+
+
+      <div
+        id="verificationContext"
+        class="verification-context"
+      ></div>
+
+
+      <label class="upload premium-upload proof-upload">
+
+        <div class="upload-icon">
+          📸
+        </div>
+
+
+        <div>
+          <strong>
+            Take / Choose Proof Photo
+          </strong>
+
+          <span>
+            Use a different photo showing the disposal result
+          </span>
+        </div>
+
+
+        <input
+          type="file"
+          id="proofInput"
+          accept="image/*"
+          capture="environment"
+          hidden
+        >
+
+      </label>
+
+
+      <img
+        id="proofPreview"
+        class="preview proof-preview hidden"
+        alt="Disposal proof preview"
+      >
+
+
+      <button
+        id="verifyBtn"
+        class="primary-btn hidden"
+        onclick="submitVerification()"
+      >
+        Verify Disposal Proof
+      </button>
+
+
+      <div
+        id="verificationLoading"
+        class="verification-loading hidden"
+      >
+
+        <div class="spinner"></div>
+
+
+        <strong>
+          Checking disposal proof...
+        </strong>
+
+
+        <p>
+          EcoVision AI is comparing the proof with the disposal guidance.
+        </p>
+
+      </div>
+
+
+      <div
+        id="verificationResult"
+        class="verification-result hidden"
+      ></div>
+
+    </section>
+
+  </section>
+
+
+  <!-- ====================================================== -->
+  <!-- BOTTOM NAV -->
+  <!-- ====================================================== -->
+
+  <nav class="bottom-nav">
+
+    <button
+      class="nav-btn active"
+      data-screen="homeScreen"
+      onclick="showScreen('homeScreen', this)"
+    >
+      <span>
+        ⌂
+      </span>
+
+      <small>
+        Home
+      </small>
+    </button>
+
+
+    <button
+      class="nav-btn"
+      data-screen="rewardsScreen"
+      onclick="showScreen('rewardsScreen', this)"
+    >
+      <span>
+        🏆
+      </span>
+
+      <small>
+        Rewards
+      </small>
+    </button>
+
+
+    <button
+      class="center-scan"
+      onclick="openScanner()"
+      aria-label="Scan waste"
+    >
+      📷
+    </button>
+
+
+    <button
+      class="nav-btn"
+      data-screen="mapScreen"
+      onclick="showScreen('mapScreen', this)"
+    >
+      <span>
+        📍
+      </span>
+
+      <small>
+        Map
+      </small>
+    </button>
+
+
+    <button
+      class="nav-btn"
+      data-screen="profileScreen"
+      onclick="showScreen('profileScreen', this)"
+    >
+      <span>
+        👤
+      </span>
+
+      <small>
+        Profile
+      </small>
+    </button>
+
+  </nav>
+
+</div>
+
+
+<!-- TOAST CONTAINER -->
+
+<div
+  id="toastContainer"
+  class="toast-container"
+  aria-live="polite"
+></div>
+
+
+<!-- Leaflet JS -->
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""
+></script>
+
+<script src="app.js"></script>
+<script src="server-sync.js"></script>
+<script src="map-fix.js"></script>
+
+</body>
+</html>
