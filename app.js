@@ -890,6 +890,65 @@ function handleWasteImageSelected(
 }
 
 
+/* =========================================================
+   IMAGE OPTIMIZATION FOR FASTER AI SCANNING
+   Keeps small images unchanged; resizes/compresses large ones.
+   ========================================================= */
+async function optimizeWasteImage(file) {
+  if (!(file instanceof File)) return file;
+
+  // Avoid unnecessary processing for already-small images.
+  if (file.size <= 1200 * 1024) {
+    try {
+      const bitmap = await createImageBitmap(file);
+      const needsResize = Math.max(bitmap.width, bitmap.height) > 1600;
+      bitmap.close();
+      if (!needsResize) return file;
+    } catch (error) {
+      console.warn("Image optimization skipped; using original image:", error);
+      return file;
+    }
+  }
+
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch (error) {
+    console.warn("This image format cannot be optimized in this browser; using original:", error);
+    return file;
+  }
+
+  try {
+    const maxDimension = 1600;
+    const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext("2d", { alpha: false });
+    if (!context) return file;
+
+    context.drawImage(bitmap, 0, 0, width, height);
+
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve, "image/jpeg", 0.82);
+    });
+
+    if (!blob || blob.size >= file.size) return file;
+
+    return new File([blob], "ecovision-scan.jpg", {
+      type: "image/jpeg",
+      lastModified: Date.now()
+    });
+  } finally {
+    bitmap.close();
+  }
+}
+
+
 async function analyseWaste() {
   if (!selectedImageFile) {
     showToast(
@@ -948,9 +1007,18 @@ async function analyseWaste() {
   const formData =
     new FormData();
 
+  let imageForAnalysis = selectedImageFile;
+
+  try {
+    imageForAnalysis = await optimizeWasteImage(selectedImageFile);
+  } catch (optimizationError) {
+    console.warn("Using original image after optimization issue:", optimizationError);
+  }
+
   formData.append(
     "image",
-    selectedImageFile
+    imageForAnalysis,
+    imageForAnalysis.name || "ecovision-upload"
   );
 
   try {
